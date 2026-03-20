@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eid Surprise 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    text-align:center;
+    background:linear-gradient(135deg,#000428,#004e92);
+    color:white;
+    overflow:hidden;
+}
+
+/* Screens */
+.screen {
+    display:none;
+    padding-top:80px;
+    animation: fade 1s;
+}
+.active { display:block; }
+
+@keyframes fade {
+    from {opacity:0; transform:scale(0.9);}
+    to {opacity:1; transform:scale(1);}
+}
+
+/* Button */
+button {
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    background:gold;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover { transform:scale(1.1); }
+
+/* Image */
+img {
+    width:160px;
+    border-radius:20px;
+    box-shadow:0 0 20px pink;
+    animation: pop 1s;
+}
+@keyframes pop {
+    from {transform:scale(0);}
+    to {transform:scale(1);}
+}
+
+/* Hearts */
+.heart {
+    position:absolute;
+    font-size:25px;
+    animation: fall 3s linear;
+}
+@keyframes fall {
+    from {top:-50px;}
+    to {top:100vh;}
+}
+
+/* Fireworks */
+.fire {
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:yellow;
+    border-radius:50%;
+    animation: explode 1s forwards;
+}
+@keyframes explode {
+    to {
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+/* Typing */
+#type {
+    font-size:22px;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:2px solid white;
+    width:0;
+    animation: typing 3s steps(30) forwards;
+}
+@keyframes typing {
+    to { width:100%; }
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    font-size: 16px;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgm" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+<audio id="click" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+    <h1>🌙 Eid Mubarak Ayeshuu 💖</h1>
+    <p>Tap for something special 👀</p>
+    <button onclick="next(1)">Start 🎁</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+    <h2>Catch Hearts 💖</h2>
+    <div id="game" style="height:300px;"></div>
+    <p id="score"></p>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen">
+    <h2>Wait... 😳</h2>
+    <p id="type">Preparing your surprise...</p>
+</div>
+
+<!-- SCREEN 4 -->
+<div id="s4" class="screen">
+    <h1>💖 Surprise 💖</h1>
+    <img src="ayeshuu.jpg">
+    <p>You are special ✨ Happy Eid 💕</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    Designed by Sourav 🌹 for you (:
+</div>
+
+<script>
+let score=0;
+
+// screen change
+function next(n){
+    document.getElementById("click").play();
+    document.getElementById("s"+n).classList.remove("active");
+    document.getElementById("s"+(n+1)).classList.add("active");
+
+    if(n==1){
+        document.getElementById("bgm").play();
+        startGame();
+    }
+}
+
+// GAME
+function startGame(){
+    let game=document.getElementById("game");
+
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*90+"%";
+
+        h.onclick=()=>{
+            score++;
+            document.getElementById("score").innerText="Score: "+score;
+            h.remove();
+
+            if(score>=5){
+                next(2);
+                setTimeout(()=>{
+                    next(3);
+                    fireworks();
+                },2500);
+            }
+        }
+
+        game.appendChild(h);
+
+        setTimeout(()=>h.remove(),3000);
+    },800);
+}
+
+// FIREWORKS
+function fireworks(){
+    for(let i=0;i<40;i++){
+        let f=document.createElement("div");
+        f.className="fire";
+        f.style.left=window.innerWidth/2+"px";
+        f.style.top=window.innerHeight/2+"px";
+
+        f.style.setProperty('--x',(Math.random()-0.5)*400+"px");
+        f.style.setProperty('--y',(Math.random()-0.5)*400+"px");
+
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
